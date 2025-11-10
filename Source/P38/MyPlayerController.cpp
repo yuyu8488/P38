@@ -9,7 +9,11 @@
 
 AMyPlayerController::AMyPlayerController()
 {
-
+	static ConstructorHelpers::FObjectFinder<UInputMappingContext> IMC_Default(TEXT("/Script/EnhancedInput.InputMappingContext'/Game/Input/IMC_P38.IMC_P38'"));
+	if (IMC_Default.Succeeded())
+	{
+		InputMappingContext = IMC_Default.Object;
+	}
 }
 
 void AMyPlayerController::BeginPlay()
@@ -25,7 +29,7 @@ void AMyPlayerController::SetupInputComponent()
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* InputSystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer()))
 		{
-			InputSystem->AddMappingContext(InputMappingContext.LoadSynchronous(), 0);
+			InputSystem->AddMappingContext(InputMappingContext, 0);
 		}
 	}
 }

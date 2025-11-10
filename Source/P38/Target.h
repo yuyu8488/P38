@@ -6,6 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "Target.generated.h"
 
+class UParticleSystem;
+
 UCLASS()
 class P38_API ATarget : public AActor
 {
@@ -25,4 +27,7 @@ public:
 
 	UFUNCTION()
 	void ProcessTakeDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser);
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Particle")
+	TObjectPtr<UParticleSystem> DestoryParticle = nullptr;
 };

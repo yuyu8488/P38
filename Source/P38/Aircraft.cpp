@@ -11,9 +11,8 @@
 #include "Rocket.h"
 #include "EnhancedInputComponent.h"
 #include "InputAction.h"
-//#include "Kismet/GameplayStatics.h"
+#include "Kismet/GameplayStatics.h"
 
-// Sets default values
 AAircraft::AAircraft()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -65,14 +64,12 @@ AAircraft::AAircraft()
 	FloatingPawnMovenet->MaxSpeed = 1200.f;	
 }
 
-// Called when the game starts or when spawned
 void AAircraft::BeginPlay()
 {
 	Super::BeginPlay();
 
 }
 
-// Called every frame
 void AAircraft::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -85,7 +82,6 @@ void AAircraft::Tick(float DeltaTime)
 
 }
 
-// Called to bind functionality to input
 void AAircraft::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
